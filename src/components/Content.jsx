@@ -19,8 +19,15 @@ function Content({ items }) {
 
   return (
     // <div className="grid grid-cols-[repeat(4,270px)_1fr] grid-rows-[165px_1fr_1fr] col-start-2 col-end-6 row-start-2 row-span-5 bg-[#F9F5F3] p-[50px] min-h-screen">
+    // <div
+    //   className=" grid grid-cols-5 grid-rows-3 col-start-2 col-end-6 row-start-2 row-span-5 bg-[#F9F5F3] p-[50px]"
+    //   style={{
+    //     gridTemplateColumns: "repeat(4,270px) 1fr",
+    //     gridTemplateRows: "165px repeat(2, 1fr)",
+    //   }}
+    // >
     <div
-      className=" grid grid-cols-5 grid-rows-3 col-start-2 col-end-6 row-start-2 row-span-5 bg-[#F9F5F3] p-[50px]"
+      className=" grid grid-cols-5 grid-rows-3 col-start-2 col-end-6 row-start-2 row-span-5 bg-[#F9F5F3] p-[40px]"
       style={{
         gridTemplateColumns: "repeat(4,270px) 1fr",
         gridTemplateRows: "165px repeat(2, 1fr)",
@@ -34,11 +41,15 @@ function Content({ items }) {
       </div>
 
       <div className="flex flex-col col-start-1 col-span-4 row-start-2 row-span-3">
-        <PresentFilter
-          content={filterOptions}
-          currentValue={activeView}
-          onChange={setActiveView}
-        />
+        <div className="flex w-full justify-end">
+          <div className="w-[310px]">
+            <PresentFilter
+              content={filterOptions}
+              currentValue={activeView}
+              onChange={setActiveView}
+            />
+          </div>
+        </div>
 
         {/* Render view based on state */}
         {activeView === "list" ? <ListCont items={items} /> : <ColumnGraph />}

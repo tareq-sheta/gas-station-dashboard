@@ -20,9 +20,64 @@ const FilterContent = memo(({ isActive, onClick, tagName, icon }) => {
 
 FilterContent.displayName = "FilterContent";
 
+// function PresentFilter({
+//   content = [
+//     { val: "default1", icon: "fa-light fa-chart-simple" },
+//     { val: "default2", icon: "fa-solid fa-bars" },
+//   ],
+//   onChange,
+// }) {
+//   const [activeIndex, setActiveIndex] = useState(0);
+//   const totalItems = content.length;
+
+//   if (totalItems === 0) return null;
+
+//   // Safe dynamic layout values based on tab count
+//   const indicatorWidth = 100 / totalItems;
+//   const indicatorLeft = activeIndex * indicatorWidth;
+
+//   return (
+//     <div className="flex justify-end w-full h-[35px] my-5">
+//       <div
+//         className={`flex items-center rounded-[20px] p-0.5 relative overflow-hidden bg-[#F9F5F3]`}
+//         style={{ width: `${totalItems * 150}px` }}
+//       >
+//         <div className="flex justify-around items-center w-full h-full relative">
+//           {content.map((item, index) => (
+//             <FilterContent
+//               key={item.val}
+//               isActive={activeIndex === index}
+//               onClick={() => {
+//                 setActiveIndex(index);
+//                 console.log(`Selected: ${item.val}`);
+//                 onChange && onChange(item.val);
+//               }}
+//               tagName={item.val}
+//               icon={item.icon}
+//             />
+//           ))}
+
+//           {/* Sliding indicator background */}
+//           <span
+//             className="absolute top-0 bottom-0 y-0 bg-[#FF7F5C] rounded-[18px] transition-all duration-500 ease-in-out z-0"
+//             style={{
+//               width: `${indicatorWidth}%`,
+//               left: `${indicatorLeft}%`,
+//             }}
+//           />
+//         </div>
+//       </div>
+//     </div>
+//   );
+// }
 function PresentFilter({ content = [], currentValue, onChange }) {
   const totalItems = content.length;
-
+  console.log(
+    "PresentFilter rendered with content:",
+    content,
+    "currentValue:",
+    currentValue,
+  );
   if (totalItems === 0) return null;
 
   const activeIndex = Math.max(
@@ -36,7 +91,7 @@ function PresentFilter({ content = [], currentValue, onChange }) {
   return (
     <div className="flex justify-end w-full h-[45px] my-5">
       <div
-        className="flex items-center rounded-[24px] p-1 relative overflow-hidden bg-white w-[310px] h-[45px]"
+        className="flex items-center rounded-[24px] p-1 relative overflow-hidden bg-white w-full h-[45px]"
         // style={{ width: `${totalItems * 150}px` }}
       >
         <div className="flex justify-around items-center w-full h-full relative">
