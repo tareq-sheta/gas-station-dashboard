@@ -1,68 +1,65 @@
-import { useState } from "react";
+import { memo } from "react";
 
-function FilterContent({ setLeft, left, tagName, icon, val }) {
+// Memoized child prevents unnecessary tab re-renders
+const FilterContent = memo(({ isActive, onClick, tagName, icon }) => {
+  const activeClasses = isActive ? "text-white" : "text-[#3D5161]";
+
   return (
-    <span
-      onClick={setLeft}
-      className={`flex items-stretch gap-[10px] cursor-pointer uppercase font-bold text-[14px] transition-all duration-900 ${
-        left === val ? "text-white" : "text-[#3D5161]"
-      }`}
+    <button
+      type="button"
+      onClick={onClick}
+      className={`flex justify-center items-center z-10 cursor-pointer uppercase font-bold text-[14px] transition-all duration-500 ease-in-out w-[95px] ${activeClasses}`}
     >
       <i
-        className={`${icon} text-[22px] transition-all duration-900 ${
-          left === val ? "text-white" : "text-[#3D5161]"
-        }`}
+        className={`${icon} text-[22px] transition-all duration-500 ease-in-out ${activeClasses}`}
       ></i>
-      {tagName}
-    </span>
+      <span>{tagName}</span>
+    </button>
   );
-}
+});
 
-function PresentFilter({
-  content = [
-    { val: "default1", icon: "fa-light fa-chart-simple" },
-    { val: "default2", icon: "fa-solid fa-bars" },
-  ],
-}) {
-  // const searchParams = new URLSearchParams(window.location.search);
-  // const filter = searchParams.get("filter");
-  // console.log(filter);
-  // filter.set("filter", "list");
-  // filter.set("date", "12 hours");
-  // console.log(filter);
-  let contentNum = content.length;
-  const [left, setLeft] = useState(0);
+FilterContent.displayName = "FilterContent";
+
+function PresentFilter({ content = [], currentValue, onChange }) {
+  const totalItems = content.length;
+
+  if (totalItems === 0) return null;
+
+  const activeIndex = Math.max(
+    0,
+    content.findIndex((item) => item.val === currentValue),
+  );
+
+  const indicatorWidth = 100 / totalItems;
+  const indicatorLeft = activeIndex * indicatorWidth;
+
   return (
-    <div
-      className={`flex gap-[10px] justify-end w-full h-[35px] rounded-[20px]  my-[20px]`}
-    >
+    <div className="flex justify-end w-full h-[45px] my-5">
       <div
-        className={`flex justify-around items-center bg-${
-          contentNum < 2 ? "white" : "[#F9F5F3]"
-        } rounded-[20px]`}
+        className="flex items-center rounded-[24px] p-1 relative overflow-hidden bg-white w-[310px] h-[45px]"
+        // style={{ width: `${totalItems * 150}px` }}
       >
-        <div
-          className={`flex justify-around items-center gap-[10px] present-filter  min-h-[35px] bg-transparent`}
-          style={{ width: `${contentNum * 150}px` }}
-        >
-          {content.map((item, index) => (
+        <div className="flex justify-around items-center w-full h-full relative">
+          {content.map((item) => (
             <FilterContent
               key={item.val}
-              setLeft={() => setLeft((index * 100) / contentNum)}
-              left={left}
+              isActive={currentValue === item.val}
+              onClick={() => {
+                if (onChange) onChange(item.val);
+              }}
               tagName={item.val}
               icon={item.icon}
-              val={(index * 100) / contentNum}
             />
           ))}
 
+          {/* Sliding indicator background */}
           <span
-            id="indicator"
+            className="absolute top-0 bottom-0 bg-[#FF7F5C] rounded-[20px] transition-all duration-500 ease-in-out z-0"
             style={{
-              left: `${left === 0 ? "2px" : left + "%"}`,
-              width: `${Math.floor(100 / contentNum)}%`,
+              width: `${indicatorWidth}%`,
+              left: `${indicatorLeft}%`,
             }}
-          ></span>
+          />
         </div>
       </div>
     </div>
@@ -70,31 +67,3 @@ function PresentFilter({
 }
 
 export default PresentFilter;
-//             <i
-//               className={`fa-light fa-chart-simple text-[22px] transition-all duration-900 ${
-//                 left === 0 ? "text-white" : "text-[#FF7F5C]"
-//               }`}
-//             ></i>
-//             {content[0]}
-//           </span>
-//           <span
-//             onClick={() => setLeft(50)}
-//             className={`flex items-center gap-[10px] cursor-pointer uppercase font-bold text-[14px]  transition-all duration-900 ${
-//               left === 50 ? "text-white" : "text-[#FF7F5C]"
-//             }`}
-//           >
-//             <i
-//               className={`fa-solid fa-bars text-[22px] transition-all duration-900 ${
-//                 left === 50 ? "text-white" : "text-[#FF7F5C]"
-//               }`}
-//             ></i>
-//             {content[1]}
-//           </span>
-//           <span id="indicator" style={{ left: `${left}%` }}></span>
-//         </div>
-//       </div>
-//     </div>
-//   );
-// }
-
-// export default PresentFilter;
