@@ -1,0 +1,64 @@
+@import "tailwindcss";
+/* @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"); */
+/* @import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"); */
+body {
+  font-family: "Montserrat", sans-serif;
+  user-select: none;
+}
+
+.present-filter {
+  position: relative;
+  cursor: pointer;
+  border-radius: 20px;
+}
+.present-filter * {
+  z-index: 2;
+}
+.present-filter #indicator {
+  content: "";
+  position: absolute;
+  /* top: 0; */
+  /* left: 0; */
+  top: 50%; /* Position from the top */
+  left: 2px; /* Position from the left */
+  transform: translateY(-50%);
+  /* width: 50%; */
+  height: calc(100% - 4px);
+  background-color: #ff7f5c;
+  border-radius: 20px;
+  transition: all 0.3s ease-in-out;
+  z-index: 1;
+}
+
+.list,
+.saleslist {
+  overflow-y: auto;
+}
+.list::-webkit-scrollbar,
+.saleslist::-webkit-scrollbar {
+  width: 8px;
+}
+.list::-webkit-scrollbar-track,
+.saleslist::-webkit-scrollbar-track {
+  background: #f4dbd4;
+  border-radius: 4px;
+}
+.list::-webkit-scrollbar-thumb,
+.saleslist::-webkit-scrollbar-thumb {
+  background: #ff7f5c;
+  border-radius: 4px;
+}
+.list::-webkit-scrollbar-thumb:hover,
+.saleslist::-webkit-scrollbar-thumb:hover {
+  background: #ff7f5c;
+}
+
+/* .date-cont:has(.date-select:focus) .date-select {
+  position: absolute;
+} */
+/* div.height-70px {
+  height: 70px;
+} */
+/* .iconPresent {
+  tra
+} */
