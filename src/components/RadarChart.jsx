@@ -17,7 +17,7 @@ ChartJS.register(
   LineElement,
   Filler,
   Tooltip,
-  Legend
+  Legend,
 );
 const RadarChart = () => {
   const data = {
@@ -69,7 +69,7 @@ const RadarChart = () => {
       },
       title: {
         display: true,
-        text: "Player Skills Comparison",
+        text: "",
       },
       tooltip: {
         callbacks: {
