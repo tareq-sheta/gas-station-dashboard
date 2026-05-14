@@ -1,12 +1,63 @@
-# React + Vite
+# Gas Station Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive React dashboard built with Vite, Tailwind CSS, and Chart.js. This project visualizes station performance across sales, fuel statistics, and trend data using reusable components and clean UI layout.
 
-Currently, two official plugins are available:
+## Key Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Dashboard view for gas station sales and operational data
+- Interactive charts and cards for trends, revenue, and key metrics
+- Date filtering and customizable reporting controls
+- Modular component structure for easy updates and expansion
+- Built with React, Vite, Tailwind CSS, and Chart.js
 
-## Expanding the ESLint configuration
+## Project Structure
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/App.jsx` - Main application shell and layout
+- `src/components/` - Reusable UI components for charts, cards, filters, and lists
+- `src/components/StationSalesCard.jsx` - Station sales summary cards
+- `src/components/RadarChart.jsx` - Radar-style trend visualization
+- `src/components/ColumnGraph.jsx` - Column chart component for comparisons
+- `src/components/DateFilter.jsx` / `DateStartEnd.jsx` - Date range controls
+- `src/components/SideBar.jsx` / `RightSide.jsx` - Dashboard navigation and sidebar panels
+
+## Getting Started
+
+### Install dependencies
+
+```bash
+npm install
+```
+
+### Run development server
+
+```bash
+npm run dev
+```
+
+Open the displayed local URL to view the dashboard in the browser.
+
+### Build for production
+
+```bash
+npm run build
+```
+
+### Preview production build
+
+```bash
+npm run preview
+```
+
+## Dependencies
+
+- `react`
+- `react-dom`
+- `vite`
+- `tailwindcss`
+- `@tailwindcss/vite`
+- `chart.js`
+- `react-chartjs-2`
+
+## Notes
+
+This repository is configured as a client-side dashboard app with ESLint support. The current setup is ideal for extending with real station data, additional KPI widgets, and live updates.
