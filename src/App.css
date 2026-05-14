@@ -5,7 +5,9 @@ body {
   font-family: "Montserrat", sans-serif;
   user-select: none;
 }
-
+@theme {
+  --font-roboto: "Roboto", sans-serif;
+}
 .present-filter {
   position: relative;
   cursor: pointer;

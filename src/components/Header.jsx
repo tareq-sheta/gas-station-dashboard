@@ -13,21 +13,17 @@ function Header() {
             src="/gas-station-svgrepo-com.svg"
             alt=""
           />
-          <h1 className="font-[Roboto] relative text-[32px]">{`${2}/${3}`}</h1>
-          <p className="font-[Roboto] text-[13px] leading-[120%]">
+          <h1 className="font-roboto relative text-[32px]">{`${2}/${3}`}</h1>
+          <p className="font-roboto text-[13px] leading-[120%]">
             Monitored
             <br /> Stations
           </p>
         </div>
         <div className="flex items-center gap-[12px] relative ">
           <span className="h-[12px] w-[12px] rounded-full bg-[#ff7f5c] mt-[15px]"></span>
-          <img
-            className="w-[32px] mr-[6px]"
-            src="/gas-station-svgrepo-com.svg"
-            alt=""
-          />
-          <h1 className="font-[Roboto] relative text-[32px]">{`${20}s`}</h1>
-          <p className="font-[Roboto] text-[13px] leading-[120%]">
+          <img className="w-[35px] mr-[6px]" src="/header-2.png" alt="" />
+          <h1 className="font-roboto relative text-[32px]">{`${20}s`}</h1>
+          <p className="font-roboto text-[13px] leading-[120%]">
             Last
             <br /> Update
           </p>
